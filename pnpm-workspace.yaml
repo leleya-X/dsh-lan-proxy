@@ -1,0 +1,36 @@
+packages:
+  - "packages/*"
+  - "shared"
+
+# SDK peers 不自动安装，运行时由 DSH profile 树解析。
+autoInstallPeers: false
+
+# @deepseek-ai/* 官方类型层统一锁版；仅限 import type（编译期擦除），
+# 运行时由宿主 dsh 提供。
+catalog:
+  "@deepseek-ai/cordis": 4.2.0
+  "@deepseek-ai/dsh-client-locale": 0.3.0-rc.2
+  "@deepseek-ai/dsh-client-ui-plugin-manager": 0.3.0-rc.2
+  "@deepseek-ai/dsh-client-ui-renderer": 0.3.0-rc.2
+  "@deepseek-ai/dsh-client-ui-settings": 0.3.0-rc.2
+  "@deepseek-ai/dsh-client-ui-slots": 0.3.0-rc.2
+  "@deepseek-ai/dsh-host-webserver": 0.3.0-rc.2
+  "@deepseek-ai/dsh-settings": 0.3.0-rc.2
+
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/dsh-atomic-write@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-brand@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-client-locale@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-client-ui-plugin-manager@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-client-ui-renderer@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-client-ui-settings@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-client-ui-slots@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-config-editor@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-host-webserver@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-settings@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-timeout@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-typert-protocol@0.3.0-rc.2'
+  - '@deepseek-ai/dsh-util-values@0.3.0-rc.2'

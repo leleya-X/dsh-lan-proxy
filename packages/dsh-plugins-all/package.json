@@ -1,0 +1,16 @@
+{
+  "name": "@wingsky-1/dsh-plugins-all",
+  "version": "0.2.10",
+  "private": true,
+  "type": "module",
+  "description": "dsh-lan-proxy fork 的单插件聚合包（仅含 dsh-lan-proxy）",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@wingsky-1/dsh-lan-proxy": "workspace:*"
+  },
+  "license": "MIT"
+}

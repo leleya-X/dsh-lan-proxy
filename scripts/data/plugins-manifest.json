@@ -1,0 +1,197 @@
+{
+  "active": [
+    "dsh-lan-proxy",
+    "dsh-mcp-manager",
+    "dsh-notifier",
+    "dsh-provider-usage",
+    "dsh-verify-isolated"
+  ],
+  "standalone": [],
+  "dshPeerContracts": {
+    "dsh-lan-proxy": [
+      "@deepseek-ai/cordis",
+      "@deepseek-ai/dsh-host-webserver",
+      "@deepseek-ai/dsh-client-ui-slots",
+      "@deepseek-ai/dsh-client-locale",
+      "@deepseek-ai/dsh-client-ui-renderer",
+      "@deepseek-ai/dsh-client-ui-settings",
+      "@deepseek-ai/dsh-client-ui-plugin-manager"
+    ],
+    "dsh-mcp-manager": [
+      "@deepseek-ai/cordis",
+      "@deepseek-ai/dsh-host-webserver",
+      "@deepseek-ai/dsh-agent",
+      "@deepseek-ai/dsh-tools",
+      "@deepseek-ai/dsh-system-prompt",
+      "@deepseek-ai/dsh-client-ui-slots",
+      "@deepseek-ai/dsh-llm",
+      "@deepseek-ai/dsh-api-session-controller",
+      "@deepseek-ai/dsh-client-ui-session",
+      "@deepseek-ai/dsh-client-store",
+      "@deepseek-ai/dsh-client-locale",
+      "@deepseek-ai/dsh-client-ui-renderer",
+      "@deepseek-ai/dsh-client-ui-settings",
+      "@deepseek-ai/dsh-client-ui-plugin-manager"
+    ],
+    "dsh-notifier": [
+      "@deepseek-ai/cordis",
+      "@deepseek-ai/dsh-agent",
+      "@deepseek-ai/dsh-host-webserver",
+      "@deepseek-ai/dsh-session",
+      "@deepseek-ai/dsh-session-title",
+      "@deepseek-ai/dsh-settings",
+      "@deepseek-ai/dsh-user-approval",
+      "@deepseek-ai/dsh-user-questions",
+      "@deepseek-ai/dsh-client-ui-slots",
+      "@deepseek-ai/dsh-client-locale",
+      "@deepseek-ai/dsh-client-ui-renderer"
+    ],
+    "dsh-provider-usage": [
+      "@deepseek-ai/cordis",
+      "@deepseek-ai/dsh-host-webserver",
+      "@deepseek-ai/dsh-settings",
+      "@deepseek-ai/dsh-llm",
+      "@deepseek-ai/dsh-session",
+      "@deepseek-ai/dsh-client-ui-slots",
+      "@deepseek-ai/dsh-api-session-controller",
+      "@deepseek-ai/dsh-client-ui-session",
+      "@deepseek-ai/dsh-client-locale"
+    ],
+    "dsh-verify-isolated": ["@deepseek-ai/dsh-skill-filesystem"]
+  },
+  "configSurfaces": [
+    {
+      "package": "dsh-lan-proxy",
+      "defaults": {
+        "module": "packages/dsh-lan-proxy/src/server/config/impl/model.ts",
+        "export": "DEFAULT_CONFIG"
+      },
+      "normalizer": {
+        "module": "packages/dsh-lan-proxy/src/server/config/impl/model.ts",
+        "export": "normalizeConfig"
+      },
+      "booleanKeys": {
+        "module": "packages/dsh-lan-proxy/src/server/config/impl/model.ts",
+        "export": "BOOLEAN_KEYS"
+      },
+      "countLimits": {
+        "module": "packages/dsh-lan-proxy/src/server/config/impl/model.ts",
+        "export": "COUNT_LIMITS"
+      }
+    },
+    {
+      "package": "dsh-notifier",
+      "defaults": {
+        "module": "packages/dsh-notifier/src/server/config/impl/model/index.ts",
+        "export": "DEFAULT_CONFIG"
+      },
+      "normalizer": {
+        "module": "packages/dsh-notifier/src/server/config/impl/input/index.ts",
+        "export": "normalizeConfig"
+      },
+      "booleanKeys": {
+        "module": "packages/dsh-notifier/src/server/config/impl/input/index.ts",
+        "export": "BOOLEAN_KEYS"
+      },
+      "countLimits": {
+        "module": "packages/dsh-notifier/src/server/config/impl/input/index.ts",
+        "export": "COUNT_LIMITS"
+      }
+    },
+    {
+      "package": "dsh-provider-usage",
+      "defaults": {
+        "module": "packages/dsh-provider-usage/src/shared/config.ts",
+        "export": "DEFAULT_CONFIG"
+      },
+      "normalizer": {
+        "module": "packages/dsh-provider-usage/src/shared/config.ts",
+        "export": "normalizeConfig"
+      },
+      "booleanKeys": {
+        "module": "packages/dsh-provider-usage/src/shared/config.ts",
+        "export": "BOOLEAN_KEYS"
+      },
+      "countLimits": {
+        "module": "packages/dsh-provider-usage/src/shared/config.ts",
+        "export": "COUNT_LIMITS"
+      }
+    },
+    {
+      "package": "dsh-mcp-manager",
+      "defaults": {
+        "module": "packages/dsh-mcp-manager/src/server/config/config-schema.ts",
+        "export": "DEFAULT_CONFIG"
+      },
+      "normalizer": {
+        "module": "packages/dsh-mcp-manager/src/server/config/config-schema.ts",
+        "export": "normalizeConfig"
+      },
+      "booleanKeys": {
+        "module": "packages/dsh-mcp-manager/src/server/config/config-schema.ts",
+        "export": "BOOLEAN_KEYS"
+      },
+      "countLimits": {
+        "module": "packages/dsh-mcp-manager/src/server/config/config-schema.ts",
+        "export": "COUNT_LIMITS"
+      }
+    },
+    {
+      "package": "dsh-verify-isolated",
+      "surface": "none",
+      "reason": "本插件没有用户配置面：apply() 是空实现，skill 注册完全由 cordis.patch.yml 配置的官方 @deepseek-ai/dsh-skill-filesystem provider 承担，宿主侧无可配置项。"
+    }
+  ],
+  "retired": [
+    {
+      "name": "dsh-gzip",
+      "reason": "HTTP 响应 gzip 压缩能力合并进 dsh-lan-proxy 转发层（0.1.9 起），不再独立分发",
+      "successor": "@wingsky-1/dsh-lan-proxy"
+    },
+    {
+      "name": "dsh-opencode-usage",
+      "reason": "重构为多 provider 适配器框架并更名，配置不自动迁移",
+      "successor": "@wingsky-1/dsh-provider-usage"
+    },
+    {
+      "name": "dsh-skill-explorer",
+      "reason": "停止维护；web UI 侧已有更优实现（符号链接识别、链接技能安全处理）",
+      "successor": "@linxin666/dsh-client-ui-skill-explorer"
+    },
+    {
+      "name": "dsh-idle-archive",
+      "reason": "停止维护；官方 workspace.archiveSession 仅提供归档原语，社区已有更成熟的会话生命周期管理/归档实现，本包不再维护",
+      "successor": ""
+    },
+    {
+      "name": "dsh-subagent-model-inherit",
+      "reason": "停止维护；官方 dsh-subagent 0.1.2-alpha.2 已原生实现 resolveChildAgentOptions（子 Agent 继承父会话模型/思考等级/输出上限），本包功能被官方覆盖",
+      "successor": ""
+    },
+    {
+      "name": "dsh-codegraph",
+      "reason": "停止维护；维护者评定质量未达标——封装工具与 codegraph CLI 版本强耦合，维护成本高于收益，本包不再维护",
+      "successor": ""
+    },
+    {
+      "name": "dsh-mem0",
+      "reason": "停止维护；维护者评定质量未达标——环境隔离等缺陷未收敛（#644/#612），本包不再维护",
+      "successor": ""
+    },
+    {
+      "name": "dsh-web-file-preview",
+      "reason": "停止维护；官方 dsh 0.1.6 起交付物提及点击改走官方侧栏预览（dsh-client-ui-deliverables 的 chatFileMentions 改用 ui-chat 的 openFile），仅剩卡片菜单「用默认应用打开」这一显式外开入口——改写它与用户显式意图相反，本包不再有独立价值（#840）",
+      "successor": ""
+    },
+    {
+      "name": "dsh-worktree-sidebar",
+      "reason": "退役不留兼容（#1141）：官方 dsh 0.2.1-rc.2 起提供可选实验性 Git 工作树（create_worktree / working_directory），但语义不同——官方改会话活动工作目录，本包只改侧栏 Files 视图根、执行 cwd 不跟随，故不迁移到旧语义；迁移步骤与残留清理见 docs/migrations/worktree-sidebar.md",
+      "successor": ""
+    },
+    {
+      "name": "dsh-decision-gateway",
+      "reason": "退役不留兼容（#1147）：官方与本仓均未提供等价替代能力，不设对照表；不发 deprecated 导出、shim 或 tombstone 包；归档说明与残留清理见 docs/archive/dsh-decision-gateway-retirement.md",
+      "successor": ""
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# 单插件 fork 的聚合 patch：只保留 dsh-lan-proxy 这一行。
+# 上游 dsh-plugins-all 的其余成员不随本 fork 分发。
+- insert:
+    - id: dsh-lan-proxy
+      name: '@wingsky-1/dsh-lan-proxy'
